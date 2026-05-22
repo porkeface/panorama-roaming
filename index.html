@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精工园360°全景漫游系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- 加载界面 -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1>精工园360°全景漫游</h1>
+            <div class="loading-spinner"></div>
+            <p class="loading-text">正在加载场景...</p>
+            <div class="loading-progress">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <div id="panorama-container"></div>
+
+    <!-- 顶部导航栏 -->
+    <header id="header">
+        <div class="header-left">
+            <h1 id="project-title">精工园360°全景漫游</h1>
+        </div>
+        <div class="header-center">
+            <span id="scene-name" class="scene-name">校内主干道</span>
+        </div>
+        <div class="header-right">
+            <button id="btn-help" class="icon-btn" title="操作帮助">?</button>
+            <button id="btn-fullscreen" class="icon-btn" title="全屏">⛶</button>
+        </div>
+    </header>
+
+    <!-- 场景信息面板 -->
+    <div id="scene-info-panel" class="info-panel">
+        <div class="info-header">
+            <h3 id="info-title">场景介绍</h3>
+            <button id="btn-close-info" class="close-btn">&times;</button>
+        </div>
+        <div class="info-content">
+            <p id="info-description"></p>
+        </div>
+    </div>
+
+    <!-- 缩略图导航栏 -->
+    <nav id="thumbnail-nav">
+        <div class="nav-title">场景导航</div>
+        <div id="thumbnail-list" class="thumbnail-list">
+            <!-- 动态生成缩略图 -->
+        </div>
+    </nav>
+
+    <!-- 底部控制栏 -->
+    <div id="bottom-controls">
+        <button id="btn-prev" class="control-btn" title="上一场景">
+            <span>◀</span>
+        </button>
+        <button id="btn-info" class="control-btn" title="场景信息">
+            <span>ℹ</span>
+        </button>
+        <button id="btn-map" class="control-btn" title="场景地图">
+            <span>🗺</span>
+        </button>
+        <button id="btn-next" class="control-btn" title="下一场景">
+            <span>▶</span>
+        </button>
+    </div>
+
+    <!-- 操作提示 -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>操作指南</h3>
+                <button class="close-btn" id="btn-close-help">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-item">
+                    <span class="help-icon">🖱️</span>
+                    <div>
+                        <strong>鼠标拖拽</strong>
+                        <p>按住鼠标左键拖拽可旋转视角</p>
+                    </div>
+                </div>
+                <div class="help-item">
+                    <span class="help-icon">🔍</span>
+                    <div>
+                        <strong>滚轮缩放</strong>
+                        <p>使用鼠标滚轮可放大缩小视角</p>
+                    </div>
+                </div>
+                <div class="help-item">
+                    <span class="help-icon">👆</span>
+                    <div>
+                        <strong>点击热点</strong>
+                        <p>点击场景中的热点可跳转到其他场景</p>
+                    </div>
+                </div>
+                <div class="help-item">
+                    <span class="help-icon">⌨️</span>
+                    <div>
+                        <strong>键盘控制</strong>
+                        <p>方向键可旋转视角，+/-可缩放</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 场景地图 -->
+    <div id="map-modal" class="modal">
+        <div class="modal-content map-content">
+            <div class="modal-header">
+                <h3>场景导航地图</h3>
+                <button class="close-btn" id="btn-close-map">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="scene-map" class="scene-map">
+                    <!-- 动态生成地图 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 热点标签提示 -->
+    <div id="hotspot-tooltip" class="hotspot-tooltip"></div>
+
+    <!-- 作者信息 -->
+    <footer id="footer">
+        <div class="footer-info">
+            <span>空间信息应用 · 作业4</span>
+            <span class="separator">|</span>
+            <span>Web端360全景漫游设计</span>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/scenes-data.js?v=20260520_v2"></script>
+    <script src="js/panorama.js?v=20260520_v2"></script>
+    <script src="js/main.js?v=20260520_v2"></script>
+</body>
+</html>

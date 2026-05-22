@@ -1,0 +1,704 @@
+/* ============================================
+   校园360°全景漫游系统 - 样式表
+   ============================================ */
+
+/* CSS变量 - 设计令牌 */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --bg-dark: rgba(0, 0, 0, 0.85);
+    --bg-light: rgba(255, 255, 255, 0.95);
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+/* 重置样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    overflow: hidden;
+    background: #000;
+    color: var(--text-light);
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ============================================
+   加载界面
+   ============================================ */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 0.5s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--text-light);
+    text-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top: 4px solid var(--secondary-color);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1rem;
+}
+
+.loading-progress {
+    width: 300px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary-color), #2ecc71);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* ============================================
+   全景容器
+   ============================================ */
+#panorama-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ============================================
+   顶部导航栏
+   ============================================ */
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 100;
+    transition: var(--transition);
+}
+
+#header:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.header-left h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.scene-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+    background: rgba(52, 152, 219, 0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+.header-right {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+/* ============================================
+   场景信息面板
+   ============================================ */
+.info-panel {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    width: 320px;
+    background: var(--bg-dark);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    z-index: 100;
+    transform: translateX(-350px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(10px);
+}
+
+.info-panel.show {
+    transform: translateX(0);
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.close-btn:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.info-content {
+    padding: 16px 20px;
+}
+
+.info-content p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================
+   缩略图导航栏
+   ============================================ */
+#thumbnail-nav {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-dark);
+    border-radius: 30px;
+    padding: 10px 20px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    max-width: 90%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#thumbnail-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-title {
+    font-size: 0.75rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 8px;
+}
+
+.thumbnail-list {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.thumbnail-item {
+    flex-shrink: 0;
+    width: 80px;
+    height: 50px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+    position: relative;
+}
+
+.thumbnail-item:hover {
+    transform: scale(1.1);
+    border-color: var(--secondary-color);
+}
+
+.thumbnail-item.active {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
+}
+
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    padding: 4px;
+    font-size: 0.6rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============================================
+   底部控制栏
+   ============================================ */
+#bottom-controls {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+}
+
+.control-btn {
+    width: 56px;
+    height: 56px;
+    border: none;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-size: 1.4rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+}
+
+.control-btn:hover {
+    background: var(--secondary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+}
+
+.control-btn:active {
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   模态框
+   ============================================ */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+
+.map-content {
+    max-width: 700px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h3 {
+    font-size: 1.2rem;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+/* 帮助模态框样式 */
+.help-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.help-item:last-child {
+    border-bottom: none;
+}
+
+.help-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.help-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--secondary-color);
+}
+
+.help-item p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.4;
+}
+
+/* 地图模态框样式 */
+.scene-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.map-node {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.map-node:hover {
+    background: rgba(52, 152, 219, 0.3);
+    border-color: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+.map-node.active {
+    background: rgba(231, 76, 60, 0.3);
+    border-color: var(--accent-color);
+}
+
+.map-node-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.map-node-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.map-node-connections {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 5px;
+}
+
+/* ============================================
+   热点样式 - 箭头样式
+   ============================================ */
+/* ============================================
+   热点样式 - 现代感箭头样式
+   ============================================ */
+.hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 50;
+    /* 移除 transition 以免在旋转时产生滞后感，让热点“固定”在画面上 */
+}
+
+.hotspot-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hotspot-main {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    position: relative;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+.hotspot-arrow-icon {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+
+.hotspot-label-new {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.hotspot:hover .hotspot-main {
+    transform: scale(1.1);
+}
+
+.hotspot:hover .hotspot-label-new {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 移除波动动画相关代码 */
+
+/* ============================================
+   热点提示
+   ============================================ */
+.hotspot-tooltip {
+    position: fixed;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    pointer-events: none;
+    z-index: 200;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    backdrop-filter: blur(5px);
+}
+
+.hotspot-tooltip.show {
+    opacity: 1;
+}
+
+/* ============================================
+   页脚
+   ============================================ */
+#footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.footer-info {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-info .separator {
+    margin: 0 10px;
+}
+
+/* ============================================
+   场景切换动画
+   ============================================ */
+.scene-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.scene-transition.active {
+    opacity: 1;
+}
+
+/* ============================================
+   响应式设计
+   ============================================ */
+@media (max-width: 768px) {
+    .header-left h1 {
+        font-size: 1rem;
+    }
+
+    .scene-name {
+        font-size: 0.9rem;
+        padding: 4px 12px;
+    }
+
+    #thumbnail-nav {
+        bottom: 90px;
+        padding: 8px 15px;
+    }
+
+    .thumbnail-item {
+        width: 60px;
+        height: 40px;
+    }
+
+    #bottom-controls {
+        bottom: 20px;
+    }
+
+    .control-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
+    .info-panel {
+        width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    #header {
+        padding: 0 10px;
+    }
+
+    .header-left h1 {
+        font-size: 0.9rem;
+    }
+
+    .scene-name {
+        font-size: 0.8rem;
+    }
+
+    .modal-content {
+        width: 95%;
+    }
+}
+
+/* ============================================
+   滚动条样式
+   ============================================ */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
